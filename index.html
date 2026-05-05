@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Elektron mehnat birjasi</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--ink:#0c1a2a;--ink2:#1e3148;--slate:#475569;--mist:#94a3b8;
+--cloud:#e2e8f0;--snow:#f1f5f9;--white:#fff;
+--blue:#2563eb;--blueL:#dbeafe;--blueD:#1d4ed8;
+--green:#059669;--greenL:#d1fae5;
+--amber:#d97706;--amberL:#fef3c7;
+--red:#dc2626;--redL:#fee2e2;
+--violet:#7c3aed;--violetL:#ede9fe;
+--teal:#0d9488;--tealL:#ccfbf1;
+--rose:#e11d48;--roseL:#ffe4e6;
+--R:12px;--S:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.06);--SL:0 4px 24px rgba(0,0,0,.1);
+}
+body{font-family:'DM Sans',sans-serif;background:#f0f2f5;color:var(--ink);min-height:100vh}
+.topbar{background:var(--ink);color:#fff;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200}
+.logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;letter-spacing:-.5px;cursor:pointer}
+.logo span{color:var(--blue)}
+.tr{display:flex;align-items:center;gap:10px}
+.pill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);padding:5px 14px 5px 5px;border-radius:30px}
+.pav{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff}
+.pav.emp{background:var(--blue)}.pav.js{background:var(--green)}.pav.adm{background:var(--amber)}
+.pn{font-size:13px;font-weight:600}.pr{font-size:11px;opacity:.6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.b1{background:var(--blue);color:#fff}.b1:hover{background:var(--blueD)}
+.b2{background:var(--green);color:#fff}.b2:hover{background:#047857}
+.bg{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.15)}.bg:hover{background:rgba(255,255,255,.18)}
+.bo{background:transparent;color:var(--ink);border:1.5px solid var(--cloud)}.bo:hover{border-color:var(--blue);color:var(--blue)}
+.br{background:var(--red);color:#fff;font-size:12px;padding:7px 14px}.br:hover{background:#b91c1c}
+.ba{background:var(--amber);color:#fff}.ba:hover{background:#b45309}
+.bs{padding:7px 13px;font-size:12px;border-radius:8px}
+.bw{width:100%}.bi{width:36px;height:36px;padding:0;border-radius:10px}
+.page{display:none;animation:fu .3s ease}.page.active{display:block}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.wrap{max-width:1140px;margin:0 auto;padding:24px 20px}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:12px;font-weight:600;color:var(--slate);margin-bottom:5px;letter-spacing:.3px}
+.fi{width:100%;padding:10px 14px;border:1.5px solid var(--cloud);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);background:var(--white);outline:none;transition:border-color .15s}
+.fi:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.08)}
+textarea.fi{resize:vertical;min-height:80px}
+.card{background:var(--white);border-radius:var(--R);box-shadow:var(--S);padding:22px;margin-bottom:20px}
+.ct{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--ink);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+.g3{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+.bb{background:var(--blueL);color:var(--blueD)}
+.bgr{background:var(--greenL);color:var(--green)}
+.bam{background:var(--amberL);color:var(--amber)}
+.bv{background:var(--violetL);color:var(--violet)}
+.bt{background:var(--tealL);color:var(--teal)}
+.bro{background:var(--roseL);color:var(--rose)}
+.vc{background:var(--white);border:1.5px solid var(--cloud);border-radius:var(--R);padding:18px;transition:border-color .15s,box-shadow .15s}
+.vc:hover{border-color:var(--blue);box-shadow:var(--S)}
+.vt{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.vn{font-weight:700;font-size:15px;color:var(--ink)}
+.vco{font-size:13px;color:var(--mist);margin-top:2px}
+.vd{font-size:13px;color:var(--slate);margin-top:10px;line-height:1.55}
+.vf{display:flex;align-items:center;justify-content:space-between;margin-top:12px;flex-wrap:wrap;gap:8px}
+.vm{display:flex;gap:6px;flex-wrap:wrap}
+.ai{background:var(--snow);border:1px solid var(--cloud);border-radius:10px;padding:14px;margin-bottom:10px}
+.ah{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.an{font-weight:700;color:var(--ink)}
+.ad{font-size:13px;color:var(--slate);margin-top:6px;line-height:1.5}
+.cb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.cp{padding:8px 16px;border-radius:20px;font-size:13px;font-weight:600;border:1.5px solid var(--cloud);background:var(--white);color:var(--slate);cursor:pointer;transition:all .15s;user-select:none}
+.cp:hover{border-color:var(--blue);color:var(--blue)}
+.cp.act{background:var(--blue);color:#fff;border-color:var(--blue)}
+.sb{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.sb .fi{flex:1;min-width:200px}
+.ph{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+.pa{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff;font-family:'Playfair Display',serif}
+.pa.emp{background:linear-gradient(135deg,var(--blue),var(--ink))}
+.pa.js{background:linear-gradient(135deg,var(--green),var(--teal))}
+.pa.adm{background:linear-gradient(135deg,var(--amber),var(--ink))}
+.ppn{font-family:'Playfair Display',serif;font-size:22px;font-weight:700}
+.pps{font-size:13px;color:var(--mist)}
+.sts{display:flex;gap:14px;margin-top:14px;flex-wrap:wrap}
+.st{flex:1;min-width:100px;background:var(--snow);border-radius:10px;padding:14px;text-align:center}
+.st .n{font-family:'Playfair Display',serif;font-size:28px;font-weight:800;color:var(--ink)}
+.st .l{font-size:11px;color:var(--mist);margin-top:2px}
+.chb{height:300px;overflow-y:auto;background:var(--snow);border:1px solid var(--cloud);border-radius:12px;padding:14px;margin-bottom:12px}
+.cbl{margin-bottom:10px;display:flex}
+.cbl.u{justify-content:flex-end}.cbl.s{justify-content:flex-start}
+.cbl span{display:inline-block;padding:10px 14px;border-radius:16px;max-width:80%;font-size:13px;line-height:1.5;word-wrap:break-word}
+.cbl.u span{background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.cbl.s span{background:var(--white);border:1px solid var(--cloud);border-bottom-left-radius:4px}
+.chr{display:flex;gap:8px}.chr .fi{flex:1}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:13px 24px;border-radius:12px;font-size:14px;font-weight:500;box-shadow:var(--SL);opacity:0;transition:all .3s ease;z-index:999;white-space:nowrap;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.ok{background:var(--green)}.toast.err{background:var(--red)}
+.lw{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 64px);padding:20px}
+.lb{background:var(--white);border-radius:20px;box-shadow:var(--SL);padding:40px;width:100%;max-width:460px}
+.lb h2{font-family:'Playfair Display',serif;font-size:26px;font-weight:800;color:var(--ink);margin-bottom:4px}
+.lb .su{color:var(--mist);font-size:14px;margin-bottom:24px}
+.lerr{background:var(--redL);color:var(--red);border-radius:10px;padding:10px 14px;font-size:13px;margin-top:10px;display:none}
+.lbs{display:flex;gap:10px;margin-top:4px}
+.lnk{color:var(--blue);cursor:pointer;font-weight:600;font-size:14px}
+.lnk:hover{text-decoration:underline}
+.tabs{display:flex;gap:4px;background:var(--snow);border-radius:12px;padding:4px;margin-bottom:20px;flex-wrap:wrap}
+.tab{padding:9px 18px;border-radius:10px;font-size:13px;font-weight:600;color:var(--slate);cursor:pointer;transition:all .15s;border:none;background:transparent;font-family:'DM Sans',sans-serif}
+.tab:hover{color:var(--ink)}
+.tab.act{background:var(--white);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.modal-bg{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:300;animation:mfin .2s ease}
+@keyframes mfin{from{opacity:0}to{opacity:1}}
+.modal{background:var(--white);border-radius:16px;padding:28px;width:90%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:var(--SL)}
+.modal h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;margin-bottom:16px;color:var(--ink)}
+.modal-btns{display:flex;gap:10px;margin-top:8px}
+.empty{text-align:center;padding:30px 16px;color:var(--mist);font-size:13px}
+.empty .ico{font-size:32px;margin-bottom:8px;opacity:.5}
+@media(max-width:640px){
+.logo{font-size:16px}.g2,.g3{grid-template-columns:1fr}.sts{flex-direction:column}.lb{padding:28px 20px}.sb{flex-direction:column}.sb .fi{min-width:0}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo" onclick="goHome()">Mehnat<span>Birja</span></div>
+  <div class="tr" id="topRight"><button class="btn bg bs" onclick="go('login')">Kirish</button><button class="btn b1 bs" onclick="go('register')">Ro'yxatdan o'tish</button></div>
+</div>
+<div class="toast" id="toast"></div>
+<div id="modalRoot"></div>
+
+<div id="p-login" class="page">
+<div class="lw"><div class="lb">
+<h2>Tizimga kirish</h2>
+<p class="su">Hisobingizga kiring</p>
+<div class="fg"><label>Foydalanuvchi nomi</label><input class="fi" id="lUser" placeholder="Foydalanuvchi nomi"/></div>
+<div class="fg"><label>Parol</label><input class="fi" id="lPass" type="password" placeholder="Parol"/></div>
+<div class="lbs"><button class="btn b1 bw" onclick="doLogin()">Kirish</button><button class="btn bo bw" onclick="go('home')">Bekor qilish</button></div>
+<div class="lerr" id="lErr"></div>
+<p style="margin-top:16px;font-size:13px;color:var(--slate)">Hisobingiz yo'qmi? <span class="lnk" onclick="go('register')">Ro'yxatdan o'ting</span></p>
+<div style="margin-top:12px;padding:10px 14px;background:var(--snow);border-radius:10px;font-size:12px;line-height:1.7;border:1px solid var(--cloud)"><b>Admin kirish:</b> login: <b>admin</b> / parol: <b>admin</b></div>
+</div></div>
+</div>
+
+<div id="p-register" class="page">
+<div class="lw"><div class="lb">
+<h2>Ro'yxatdan o'tish</h2>
+<p class="su">Yangi hisob yarating</p>
+<div class="fg"><label>To'liq ismingiz</label><input class="fi" id="rName" placeholder="Masalan: Anvar Karimov"/></div>
+<div class="fg"><label>Foydalanuvchi nomi</label><input class="fi" id="rUser" placeholder="Masalan: anvar2026"/></div>
+<div class="fg"><label>Telefon raqam</label><input class="fi" id="rPhone" placeholder="+998 90 123 45 67"/></div>
+<div class="fg"><label>Parol</label><input class="fi" id="rPass" type="password" placeholder="Kamida 4 belgi"/></div>
+<div class="fg"><label>Parolni tasdiqlang</label><input class="fi" id="rPass2" type="password" placeholder="Parolni qayta kiriting"/></div>
+<div class="fg"><label>Hisob turi</label>
+<select class="fi" id="rType"><option value="jobseeker">Ish izlovchi</option><option value="employer">Ish beruvchi</option></select>
+</div>
+<div class="lbs"><button class="btn b2 bw" onclick="doRegister()">Ro'yxatdan o'tish</button><button class="btn bo bw" onclick="go('home')">Bekor qilish</button></div>
+<div class="lerr" id="rErr"></div>
+<p style="margin-top:16px;font-size:13px;color:var(--slate)">Hisobingiz bormi? <span class="lnk" onclick="go('login')">Kirish</span></p>
+</div></div>
+</div>
+
+<div id="p-home" class="page active">
+<div class="wrap"><div class="card">
+<div class="ct">🔍 Bo'sh ish o'rinlarini qidirish</div>
+<div class="sb"><input class="fi" id="hQ" placeholder="Kalit so'z: lavozim, kompaniya, shahar..." oninput="renderHome()"/><select class="fi" id="hR" style="max-width:200px" onchange="renderHome()"></select></div>
+<div class="cb" id="hCats"></div>
+<div class="g3" id="hList"></div>
+</div></div>
+</div>
+
+<div id="p-employer" class="page">
+<div class="wrap">
+<div class="card">
+<div class="ph"><div class="pa emp" id="eAv">I</div><div><div class="ppn" id="eNm">Ish beruvchi</div><div class="pps" id="eSub">Ish beruvchi — vakansiyalarni boshqarish</div></div></div>
+<div class="sts"><div class="st"><div class="n" id="eSV">0</div><div class="l">Vakansiyalar</div></div><div class="st"><div class="n" id="eSA">0</div><div class="l">Kelgan arizalar</div></div></div>
+</div>
+<div class="tabs" id="eTabs">
+<button class="tab act" data-t="eT1" onclick="eTab(this)">Vakansiya joylashtirish</button>
+<button class="tab" data-t="eT2" onclick="eTab(this)">Mening vakansiyalarim</button>
+<button class="tab" data-t="eT3" onclick="eTab(this)">Kelgan arizalar</button>
+<button class="tab" data-t="eT4" onclick="eTab(this)">Suhbat</button>
+</div>
+<div id="eT1"><div class="card">
+<div class="ct">➕ Yangi vakansiya</div>
+<div class="g2"><div>
+<div class="fg"><label>Kompaniya nomi</label><input class="fi" id="vCo" placeholder="Masalan: Uzum market"/></div>
+<div class="fg"><label>Lavozim nomi</label><input class="fi" id="vTi" placeholder="Masalan: sotuvchi-konsultant"/></div>
+<div class="fg"><label>Soha</label><select class="fi" id="vCat"></select></div>
+</div><div>
+<div class="fg"><label>Hudud</label><select class="fi" id="vReg"></select></div>
+<div class="fg"><label>Ish turi</label><select class="fi" id="vTy"><option>To'liq stavka</option><option>Qisman stavka</option><option>Masofaviy</option><option>Amaliyot</option></select></div>
+<div class="fg"><label>Maosh (ixtiyoriy)</label><input class="fi" id="vSal" placeholder="Masalan: 5 000 000 so'm"/></div>
+</div></div>
+<div class="fg"><label>Vakansiya tavsifi</label><textarea class="fi" id="vDe" rows="4" placeholder="Talablar, vazifalar..."></textarea></div>
+<button class="btn b1 bw" onclick="postVac()">Vakansiya joylashtirish</button>
+</div></div>
+<div id="eT2" style="display:none"><div class="card"><div class="ct">📋 Mening vakansiyalarim</div><div id="eVL"></div></div></div>
+<div id="eT3" style="display:none"><div class="card"><div class="ct">📄 Kelgan arizalar</div><div id="eAL"></div></div></div>
+<div id="eT4" style="display:none"><div class="card">
+<div class="ct">💬 Suhbat</div>
+<div class="chb" id="eCh"></div>
+<div class="chr"><input class="fi" id="eChI" placeholder="Xabar yozing..." onkeydown="if(event.key==='Enter')eSend()"/><button class="btn b1 bi" onclick="eSend()">↑</button></div>
+</div></div>
+</div></div>
+
+<div id="p-jobseeker" class="page">
+<div class="wrap">
+<div class="card">
+<div class="ph"><div class="pa js" id="jAv">I</div><div><div class="ppn" id="jNm">Ish izlovchi</div><div class="pps" id="jSub">Ish izlovchi — ish qidirish va ariza topshirish</div></div></div>
+<div class="sts"><div class="st"><div class="n" id="jSA">0</div><div class="l">Arizalarim</div></div><div class="st"><div class="n" id="jSV">0</div><div class="l">Mavjud ish o'rinlari</div></div></div>
+</div>
+<div class="tabs" id="jTabs">
+<button class="tab act" data-t="jT1" onclick="jTab(this)">Ish qidirish</button>
+<button class="tab" data-t="jT2" onclick="jTab(this)">Ariza topshirish</button>
+<button class="tab" data-t="jT3" onclick="jTab(this)">Arizalarim</button>
+<button class="tab" data-t="jT4" onclick="jTab(this)">Suhbat</button>
+</div>
+<div id="jT1"><div class="card">
+<div class="ct">🔍 Vakansiyalarni qidirish</div>
+<div class="sb"><input class="fi" id="jQ" placeholder="Kalit so'z..." oninput="renderJV()"/><select class="fi" id="jR" style="max-width:200px" onchange="renderJV()"><option value="">Barcha hududlar</option></select></div>
+<div class="cb" id="jCats"></div>
+<div class="g3" id="jVL"></div>
+</div></div>
+<div id="jT2" style="display:none"><div class="card">
+<div class="ct">📝 Ariza topshirish</div>
+<div class="fg"><label>Ism-familiya</label><input class="fi" id="aN" placeholder="Masalan: Nodira Karimova"/></div>
+<div class="fg"><label>Telefon raqam</label><input class="fi" id="aPh" placeholder="+998 90 123 45 67"/></div>
+<div class="fg"><label>Qaysi vakansiyaga?</label><select class="fi" id="aVc"><option value="">Umumiy ariza</option></select></div>
+<div class="fg"><label>Qobiliyatlar va tajriba</label><textarea class="fi" id="aSk" rows="4" placeholder="O'zingiz haqingizda qisqacha yozing..."></textarea></div>
+<button class="btn b2 bw" onclick="submitApp()">Ariza yuborish</button>
+</div></div>
+<div id="jT3" style="display:none"><div class="card"><div class="ct">📋 Mening arizalarim</div><div id="jAL"></div></div></div>
+<div id="jT4" style="display:none"><div class="card">
+<div class="ct">💬 Onlayn suhbat</div>
+<div class="chb" id="jCh"></div>
+<div class="chr"><input class="fi" id="jChI" placeholder="Savol yozing..." onkeydown="if(event.key==='Enter')jSend()"/><button class="btn b2 bi" onclick="jSend()">↑</button></div>
+</div></div>
+</div></div>
+
+<div id="p-admin" class="page">
+<div class="wrap">
+<div class="card">
+<div class="ph"><div class="pa adm">A</div><div><div class="ppn">Administrator</div><div class="pps">Tizimni to'liq boshqarish</div></div></div>
+<div class="sts">
+<div class="st"><div class="n" id="aStatV">0</div><div class="l">Vakansiyalar</div></div>
+<div class="st"><div class="n" id="aStatA">0</div><div class="l">Arizalar</div></div>
+<div class="st"><div class="n" id="aStatU">0</div><div class="l">Foydalanuvchilar</div></div>
+</div>
+</div>
+<div class="tabs" id="aTabs">
+<button class="tab act" data-t="aT1" onclick="aTab(this)">Vakansiyalar</button>
+<button class="tab" data-t="aT2" onclick="aTab(this)">Arizalar</button>
+<button class="tab" data-t="aT3" onclick="aTab(this)">Foydalanuvchilar</button>
+</div>
+<div id="aT1"><div class="card"><div class="ct">📋 Barcha vakansiyalar</div><div id="aVL"></div></div></div>
+<div id="aT2" style="display:none"><div class="card"><div class="ct">📄 Barcha arizalar</div><div id="aAL"></div></div></div>
+<div id="aT3" style="display:none"><div class="card"><div class="ct">👥 Ro'yxatdan o'tgan foydalanuvchilar</div><div id="aUL"></div></div></div>
+</div></div>
+
+<footer style="text-align:center;padding:20px;color:var(--mist);font-size:12px">
+Bitiruv malakaviy ish: elektron mehnat birjasi axborot tizimi © 2026
+</footer>
+
+<script>
+const CATS=[
+{id:'it',name:"IT va dasturlash",icon:"\u{1F4BB}",cl:"bb"},
+{id:'med',name:"Tibbiyot",icon:"\u{1F3E5}",cl:"bgr"},
+{id:'edu',name:"Ta'lim",icon:"\u{1F4DA}",cl:"bv"},
+{id:'fin',name:"Moliya va buxgalteriya",icon:"\u{1F4B0}",cl:"bam"},
+{id:'eng',name:"Muhandislik",icon:"\u2699\uFE0F",cl:"bt"},
+{id:'trade',name:"Savdo va marketing",icon:"\u{1F6D2}",cl:"bro"},
+{id:'build',name:"Qurilish",icon:"\u{1F3D7}\uFE0F",cl:"bam"},
+{id:'agro',name:"Qishloq xo'jaligi",icon:"\u{1F33E}",cl:"bgr"},
+{id:'law',name:"Huquqshunoslik",icon:"\u2696\uFE0F",cl:"bb"},
+{id:'art',name:"San'at va dizayn",icon:"\u{1F3A8}",cl:"bv"},
+{id:'food',name:"Oshxona va xizmat ko'rsatish",icon:"\u{1F37D}\uFE0F",cl:"bro"},
+{id:'transport',name:"Transport va logistika",icon:"\u{1F69A}",cl:"bt"},
+{id:'other',name:"Boshqa",icon:"\u{1F4CC}",cl:"bb"},
+];
+
+const REGS=["Toshkent shahri","Toshkent viloyati","Samarqand","Buxoro","Farg'ona","Andijon","Namangan","Xorazm","Qashqadaryo","Surxondaryo","Jizzax","Sirdaryo","Navoiy","Qoraqalpog'iston"];
+
+var DEFAULT_USERS=[{username:'admin',password:'admin',fullName:'Administrator',phone:'',type:'admin'}];
+
+var DEFAULT_VACS=[
+{id:1,company:"Uzum market",title:"Sotuvchi-konsultant",cat:"trade",region:"Toshkent shahri",type:"To'liq stavka",salary:"4 000 000 so'm",desc:"Mijozlarga xizmat ko'rsatish, mahsulotlarni taqdim etish. Tajriba shart emas.",by:"admin"},
+{id:2,company:"Anor medical",title:"Hamshira",cat:"med",region:"Samarqand",type:"To'liq stavka",salary:"5 500 000 so'm",desc:"Tibbiy muassasada bemorlarni parvarish qilish. Oliy tibbiy ma'lumot talab qilinadi.",by:"admin"},
+{id:3,company:"Cambridge learning",title:"Ingliz tili o'qituvchisi",cat:"edu",region:"Toshkent shahri",type:"Qisman stavka",salary:"Kelishiladi",desc:"IELTS va general english kurslarida dars berish. CEFR B2+ darajasi talab qilinadi.",by:"admin"},
+{id:4,company:"Texnosoft",title:"Frontend dasturchi",cat:"it",region:"Toshkent shahri",type:"Masofaviy",salary:"12 000 000 so'm",desc:"React, typescript bilan ishlash tajribasi. 2+ yil tajriba.",by:"admin"},
+{id:5,company:"Hamkor bank",title:"Buxgalter",cat:"fin",region:"Namangan",type:"To'liq stavka",salary:"6 000 000 so'm",desc:"1C dasturida ishlash, hisobotlar tayyorlash. Moliya sohasida 3+ yil tajriba.",by:"admin"},
+{id:6,company:"Buildpro",title:"Qurilish muhandisi",cat:"build",region:"Buxoro",type:"To'liq stavka",salary:"8 000 000 so'm",desc:"Qurilish loyihalarini boshqarish, autocad bilan ishlash tajribasi.",by:"admin"},
+{id:7,company:"Greenfarm",title:"Agronom",cat:"agro",region:"Farg'ona",type:"To'liq stavka",salary:"4 500 000 so'm",desc:"Issiqxonalarda ekin parvarishi. Qishloq xo'jaligi bo'yicha ma'lumot talab qilinadi.",by:"admin"},
+{id:8,company:"Express logistika",title:"Yuk haydovchisi",cat:"transport",region:"Toshkent shahri",type:"To'liq stavka",salary:"5 000 000 so'm",desc:"Shaharlararo yuk tashish. B va C toifali haydovchilik guvohnomasi.",by:"admin"},
+{id:9,company:"Legalpoint",title:"Yurist",cat:"law",region:"Toshkent shahri",type:"To'liq stavka",salary:"7 000 000 so'm",desc:"Korporativ huquq, shartnomalar tayyorlash. Huquqshunoslik bo'yicha oliy ma'lumot.",by:"admin"},
+{id:10,company:"Oqtepa lavash",title:"Oshpaz",cat:"food",region:"Toshkent shahri",type:"To'liq stavka",salary:"4 000 000 so'm",desc:"Milliy taomlar tayyorlash tajribasi. Gigiena sertifikati talab qilinadi.",by:"admin"},
+{id:11,company:"Pixelart studio",title:"Grafik dizayner",cat:"art",region:"Toshkent shahri",type:"Masofaviy",salary:"6 500 000 so'm",desc:"Brendlar uchun vizual kontent yaratish. Figma, illustrator bilimlari.",by:"admin"},
+{id:12,company:"Turbotech",title:"Devops muhandis",cat:"eng",region:"Toshkent shahri",type:"Masofaviy",salary:"15 000 000 so'm",desc:"CI/CD, docker, kubernetes bilan ishlash. Linux server boshqaruvi.",by:"admin"},
+];
+
+let users=JSON.parse(JSON.stringify(DEFAULT_USERS));
+let vacs=JSON.parse(JSON.stringify(DEFAULT_VACS));
+let apps=[];let nVid=13;let nAid=1;let curUser=null;let hCat='',jCat='';let chatMsgs=[];
+
+async function saveAll(){
+try{
+await window.storage.set('mb-data',JSON.stringify({users:users,vacs:vacs,apps:apps,nVid:nVid,nAid:nAid}));
+}catch(e){console.log('Saqlash xatosi:',e);}
+}
+
+async function loadAll(){
+try{
+var r=await window.storage.get('mb-data');
+if(r&&r.value){
+var d=JSON.parse(r.value);
+users=d.users||JSON.parse(JSON.stringify(DEFAULT_USERS));
+vacs=d.vacs||JSON.parse(JSON.stringify(DEFAULT_VACS));
+apps=d.apps||[];
+nVid=d.nVid||13;
+nAid=d.nAid||1;
+}
+}catch(e){console.log('Yuklash xatosi, boshlang\'ich ma\'lumotlar ishlatiladi.');}
+}
+
+async function init(){
+await loadAll();
+document.getElementById('vCat').innerHTML=CATS.map(c=>'<option value="'+c.id+'">'+c.name+'</option>').join('');
+document.getElementById('vReg').innerHTML=REGS.map(r=>'<option value="'+r+'">'+r+'</option>').join('');
+var rf='<option value="">Barcha hududlar</option>'+REGS.map(r=>'<option value="'+r+'">'+r+'</option>').join('');
+document.getElementById('hR').innerHTML=rf;
+document.getElementById('jR').innerHTML=rf;
+rCB('hCats','h');rCB('jCats','j');renderAll();
+}
+function ci(id){return CATS.find(c=>c.id===id)||CATS[CATS.length-1];}
+function tb(t){if(t==='Masofaviy')return'bgr';if(t==='Qisman stavka')return'bam';if(t==='Amaliyot')return'bv';return'bb';}
+function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));var e=document.getElementById('p-'+p);if(e)e.classList.add('active');}
+function goHome(){if(curUser){if(curUser.type==='employer')go('employer');else if(curUser.type==='admin')go('admin');else go('jobseeker');}else go('home');}
+function toast(m,t){var e=document.getElementById('toast');e.textContent=m;e.className='toast '+(t||'')+' show';setTimeout(function(){e.classList.remove('show');},3500);}
+
+function doRegister(){
+var fn=document.getElementById('rName').value.trim(),un=document.getElementById('rUser').value.trim(),ph=document.getElementById('rPhone').value.trim(),pw=document.getElementById('rPass').value,pw2=document.getElementById('rPass2').value,tp=document.getElementById('rType').value,err=document.getElementById('rErr');
+if(!fn||!un||!pw){err.textContent="Barcha majburiy maydonlarni to'ldiring.";err.style.display='block';return;}
+if(pw.length<4){err.textContent="Parol kamida 4 belgidan iborat bo'lishi kerak.";err.style.display='block';return;}
+if(pw!==pw2){err.textContent="Parollar mos kelmadi.";err.style.display='block';return;}
+if(users.find(u=>u.username===un)){err.textContent="Bu foydalanuvchi nomi allaqachon band.";err.style.display='block';return;}
+users.push({username:un,password:pw,fullName:fn,phone:ph,type:tp});saveAll();
+err.style.display='none';['rName','rUser','rPhone','rPass','rPass2'].forEach(id=>document.getElementById(id).value='');
+toast("Ro'yxatdan muvaffaqiyatli o'tdingiz! Endi tizimga kiring.","ok");go('login');
+}
+
+function doLogin(){
+var un=document.getElementById('lUser').value.trim(),pw=document.getElementById('lPass').value,err=document.getElementById('lErr');
+if(!un||!pw){err.textContent="Barcha maydonlarni to'ldiring.";err.style.display='block';return;}
+var u=users.find(x=>x.username===un&&x.password===pw);
+if(!u){err.textContent="Noto'g'ri foydalanuvchi nomi yoki parol.";err.style.display='block';setTimeout(()=>err.style.display='none',3000);return;}
+curUser=u;err.style.display='none';updTop();
+if(u.type==='employer'){initChat();go('employer');}
+else if(u.type==='jobseeker'){initChat();go('jobseeker');}
+else go('admin');
+renderAll();toast("Tizimga muvaffaqiyatli kirdingiz!","ok");
+}
+
+function logout(){curUser=null;updTop();document.getElementById('lUser').value='';document.getElementById('lPass').value='';go('home');renderAll();toast("Tizimdan chiqdingiz.");}
+
+function updTop(){
+var tr=document.getElementById('topRight');
+if(!curUser){tr.innerHTML='<button class="btn bg bs" onclick="go(\'login\')">Kirish</button><button class="btn b1 bs" onclick="go(\'register\')">Ro\'yxatdan o\'tish</button>';return;}
+var cls=curUser.type==='employer'?'emp':(curUser.type==='admin'?'adm':'js');
+var role=curUser.type==='employer'?'Ish beruvchi':(curUser.type==='admin'?'Administrator':'Ish izlovchi');
+var lt=curUser.fullName.charAt(0).toUpperCase();
+tr.innerHTML='<div class="pill"><div class="pav '+cls+'">'+lt+'</div><div><div class="pn">'+curUser.fullName+'</div><div class="pr">'+role+'</div></div></div><button class="btn br" onclick="logout()">Chiqish</button>';
+}
+
+function rCB(cid,ctx){
+var el=document.getElementById(cid),act=ctx==='h'?hCat:jCat;
+var h='<div class="cp '+(act===''?'act':'')+'" onclick="setCat(\'\',\''+ctx+'\')">Barchasi</div>';
+CATS.forEach(c=>{h+='<div class="cp '+(act===c.id?'act':'')+'" onclick="setCat(\''+c.id+'\',\''+ctx+'\')">'+c.name+'</div>';});
+el.innerHTML=h;
+}
+function setCat(id,ctx){if(ctx==='h'){hCat=id;rCB('hCats','h');renderHome();}else{jCat=id;rCB('jCats','j');renderJV();}}
+
+function filt(q,r,cat){
+var l=vacs;
+if(cat)l=l.filter(v=>v.cat===cat);
+if(r)l=l.filter(v=>v.region===r);
+if(q){var s=q.toLowerCase();l=l.filter(v=>v.title.toLowerCase().includes(s)||v.company.toLowerCase().includes(s)||v.region.toLowerCase().includes(s)||v.desc.toLowerCase().includes(s)||ci(v.cat).name.toLowerCase().includes(s));}
+return l;
+}
+
+function vcH(v,showBtn,showEdit){
+var c=ci(v.cat),btns='';
+if(showBtn)btns='<button class="btn b2 bs" onclick="applyTo('+v.id+')">Ariza topshirish</button>';
+if(showEdit)btns='<button class="btn ba bs" onclick="editVac('+v.id+')">Tahrirlash</button> <button class="btn br bs" onclick="delVac('+v.id+')">O\'chirish</button>';
+return'<div class="vc"><div class="vt"><div><div class="vn">'+v.title+'</div><div class="vco">'+v.company+' \u2014 '+v.region+'</div></div><span class="badge '+c.cl+'">'+c.name+'</span></div><div class="vd">'+v.desc+'</div><div class="vf"><div class="vm"><span class="badge '+tb(v.type)+'">'+v.type+'</span>'+(v.salary?'<span class="badge bgr">'+v.salary+'</span>':'')+'</div>'+btns+'</div></div>';
+}
+
+function apH(a,showEdit){
+var c=a.vacCat?ci(a.vacCat):null,btns='';
+if(showEdit)btns='<div style="margin-top:8px"><button class="btn ba bs" onclick="editApp('+a.id+')">Tahrirlash</button> <button class="btn br bs" onclick="delApp('+a.id+')">O\'chirish</button></div>';
+return'<div class="ai"><div class="ah"><span class="an">'+a.name+'</span><div>'+(c?'<span class="badge '+c.cl+'" style="margin-right:4px">'+c.name+'</span>':'')+'<span class="badge bb">'+(a.vacTitle||'Umumiy ariza')+'</span></div></div><div class="ad"><b>Telefon:</b> '+(a.phone||'\u2014')+'</div><div class="ad"><b>Qobiliyatlar:</b> '+a.skills+'</div><div class="ad"><b>Kompaniya:</b> '+(a.vacCompany||'\u2014')+'</div>'+btns+'</div>';
+}
+
+function renderHome(){
+var q=document.getElementById('hQ').value.trim(),r=document.getElementById('hR').value,l=filt(q,r,hCat);
+document.getElementById('hList').innerHTML=l.length?l.map(v=>vcH(v,false,false)).join(''):'<div class="empty"><div class="ico">\u{1F4ED}</div>Vakansiya topilmadi</div>';
+}
+
+function renderJV(){
+var q=document.getElementById('jQ').value.trim(),r=document.getElementById('jR').value,l=filt(q,r,jCat);
+document.getElementById('jVL').innerHTML=l.length?l.map(v=>vcH(v,true,false)).join(''):'<div class="empty"><div class="ico">\u{1F4ED}</div>Vakansiya topilmadi</div>';
+document.getElementById('aVc').innerHTML='<option value="">Umumiy ariza</option>'+vacs.map(v=>'<option value="'+v.id+'">'+v.title+' \u2014 '+v.company+'</option>').join('');
+}
+
+function renderAll(){
+renderHome();
+if(curUser&&curUser.type==='employer'){
+document.getElementById('eNm').textContent=curUser.fullName;
+document.getElementById('eAv').textContent=curUser.fullName.charAt(0).toUpperCase();
+document.getElementById('eSub').textContent=curUser.fullName+' \u2014 ish beruvchi';
+var mv=vacs.filter(v=>v.by===curUser.username);
+document.getElementById('eSV').textContent=mv.length;
+var ma=apps.filter(a=>mv.some(v=>v.title===a.vacTitle&&v.company===a.vacCompany));
+document.getElementById('eSA').textContent=ma.length;
+document.getElementById('eVL').innerHTML=mv.length?mv.map(v=>vcH(v,false,false)).join(''):'<div class="empty"><div class="ico">\u{1F4CB}</div>Hali vakansiya joylashtirmadingiz</div>';
+document.getElementById('eAL').innerHTML=ma.length?ma.map(a=>apH(a,false)).join(''):'<div class="empty"><div class="ico">\u{1F4C4}</div>Hali ariza kelmadi</div>';
+}
+if(curUser&&curUser.type==='jobseeker'){
+document.getElementById('jNm').textContent=curUser.fullName;
+document.getElementById('jAv').textContent=curUser.fullName.charAt(0).toUpperCase();
+document.getElementById('jSub').textContent=curUser.fullName+' \u2014 ish izlovchi';
+var ma2=apps.filter(a=>a.user===curUser.username);
+document.getElementById('jSA').textContent=ma2.length;
+document.getElementById('jSV').textContent=vacs.length;
+renderJV();
+document.getElementById('jAL').innerHTML=ma2.length?ma2.map(a=>apH(a,false)).join(''):'<div class="empty"><div class="ico">\u{1F4C4}</div>Hali ariza topshirmadingiz</div>';
+}
+if(curUser&&curUser.type==='admin'){
+document.getElementById('aStatV').textContent=vacs.length;
+document.getElementById('aStatA').textContent=apps.length;
+document.getElementById('aStatU').textContent=users.filter(u=>u.type!=='admin').length;
+document.getElementById('aVL').innerHTML=vacs.length?vacs.map(v=>vcH(v,false,true)).join(''):'<div class="empty"><div class="ico">\u{1F4CB}</div>Vakansiya yo\'q</div>';
+document.getElementById('aAL').innerHTML=apps.length?apps.map(a=>apH(a,true)).join(''):'<div class="empty"><div class="ico">\u{1F4C4}</div>Ariza yo\'q</div>';
+renderAdmUsers();
+}
+}
+
+function renderAdmUsers(){
+var ul=document.getElementById('aUL'),list=users.filter(u=>u.type!=='admin');
+if(!list.length){ul.innerHTML='<div class="empty"><div class="ico">\u{1F465}</div>Foydalanuvchilar yo\'q</div>';return;}
+ul.innerHTML=list.map(u=>{
+var role=u.type==='employer'?'Ish beruvchi':'Ish izlovchi',cls=u.type==='employer'?'bb':'bgr';
+return'<div class="ai"><div class="ah"><span class="an">'+u.fullName+'</span><span class="badge '+cls+'">'+role+'</span></div><div class="ad"><b>Login:</b> '+u.username+' | <b>Telefon:</b> '+(u.phone||'\u2014')+'</div><div style="margin-top:8px"><button class="btn ba bs" onclick="editUser(\''+u.username+'\')">Tahrirlash</button> <button class="btn br bs" onclick="delUser(\''+u.username+'\')">O\'chirish</button></div></div>';
+}).join('');
+}
+
+function eTab(b){document.querySelectorAll('#eTabs .tab').forEach(t=>t.classList.remove('act'));b.classList.add('act');['eT1','eT2','eT3','eT4'].forEach(id=>{document.getElementById(id).style.display=id===b.dataset.t?'block':'none';});}
+function jTab(b){document.querySelectorAll('#jTabs .tab').forEach(t=>t.classList.remove('act'));b.classList.add('act');['jT1','jT2','jT3','jT4'].forEach(id=>{document.getElementById(id).style.display=id===b.dataset.t?'block':'none';});}
+function aTab(b){document.querySelectorAll('#aTabs .tab').forEach(t=>t.classList.remove('act'));b.classList.add('act');['aT1','aT2','aT3'].forEach(id=>{document.getElementById(id).style.display=id===b.dataset.t?'block':'none';});}
+
+function postVac(){
+var co=document.getElementById('vCo').value.trim(),ti=document.getElementById('vTi').value.trim(),de=document.getElementById('vDe').value.trim();
+if(!co||!ti||!de){toast("Barcha majburiy maydonlarni to'ldiring.","err");return;}
+vacs.unshift({id:nVid++,company:co,title:ti,cat:document.getElementById('vCat').value,region:document.getElementById('vReg').value,type:document.getElementById('vTy').value,salary:document.getElementById('vSal').value.trim(),desc:de,by:curUser.username});
+['vCo','vTi','vSal','vDe'].forEach(id=>document.getElementById(id).value='');
+renderAll();saveAll();toast("Vakansiya muvaffaqiyatli joylashtirildi!","ok");
+}
+
+function applyTo(vid){
+var v=vacs.find(x=>x.id===vid);if(!v)return;
+document.querySelectorAll('#jTabs .tab').forEach(t=>t.classList.remove('act'));
+document.querySelector('#jTabs .tab[data-t="jT2"]').classList.add('act');
+['jT1','jT2','jT3','jT4'].forEach(id=>{document.getElementById(id).style.display=id==='jT2'?'block':'none';});
+document.getElementById('aVc').value=vid;document.getElementById('aN').focus();
+window.scrollTo({top:0,behavior:'smooth'});toast('"'+v.title+'" uchun ariza to\'ldiring.');
+}
+
+function submitApp(){
+var nm=document.getElementById('aN').value.trim(),ph=document.getElementById('aPh').value.trim(),sk=document.getElementById('aSk').value.trim();
+if(!nm||!sk){toast("Ism va qobiliyatlarni kiriting.","err");return;}
+var vi=document.getElementById('aVc').value,vt='',vco='',vcat='';
+if(vi){var v=vacs.find(x=>x.id===parseInt(vi));if(v){vt=v.title;vco=v.company;vcat=v.cat;}}
+apps.unshift({id:nAid++,name:nm,phone:ph,skills:sk,vacTitle:vt||'Umumiy ariza',vacCompany:vco||'\u2014',vacCat:vcat,user:curUser.username});
+['aN','aPh','aSk'].forEach(id=>document.getElementById(id).value='');document.getElementById('aVc').value='';
+renderAll();saveAll();toast("Ariza muvaffaqiyatli qabul qilindi!","ok");
+}
+
+function openModal(title,body,onSave){
+var root=document.getElementById('modalRoot');
+root.innerHTML='<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal"><h3>'+title+'</h3><div id="modalBody">'+body+'</div><div class="modal-btns"><button class="btn b1" id="modalSave">Saqlash</button><button class="btn bo" onclick="closeModal()">Bekor qilish</button></div></div></div>';
+document.getElementById('modalSave').onclick=function(){onSave();closeModal();renderAll();};
+}
+function closeModal(){document.getElementById('modalRoot').innerHTML='';}
+
+function editVac(id){
+var v=vacs.find(x=>x.id===id);if(!v)return;
+var catO=CATS.map(c=>'<option value="'+c.id+'" '+(v.cat===c.id?'selected':'')+'>'+c.name+'</option>').join('');
+var regO=REGS.map(r=>'<option value="'+r+'" '+(v.region===r?'selected':'')+'>'+r+'</option>').join('');
+var tyO=["To'liq stavka","Qisman stavka","Masofaviy","Amaliyot"].map(t=>'<option '+(v.type===t?'selected':'')+'>'+t+'</option>').join('');
+var body='<div class="fg"><label>Kompaniya nomi</label><input class="fi" id="mCo" value="'+v.company+'"/></div><div class="fg"><label>Lavozim nomi</label><input class="fi" id="mTi" value="'+v.title+'"/></div><div class="fg"><label>Soha</label><select class="fi" id="mCat">'+catO+'</select></div><div class="fg"><label>Hudud</label><select class="fi" id="mReg">'+regO+'</select></div><div class="fg"><label>Ish turi</label><select class="fi" id="mTy">'+tyO+'</select></div><div class="fg"><label>Maosh</label><input class="fi" id="mSal" value="'+(v.salary||'')+'"/></div><div class="fg"><label>Tavsif</label><textarea class="fi" id="mDe" rows="3">'+v.desc+'</textarea></div>';
+openModal('Vakansiyani tahrirlash',body,function(){
+v.company=document.getElementById('mCo').value.trim()||v.company;
+v.title=document.getElementById('mTi').value.trim()||v.title;
+v.cat=document.getElementById('mCat').value;v.region=document.getElementById('mReg').value;
+v.type=document.getElementById('mTy').value;v.salary=document.getElementById('mSal').value.trim();
+v.desc=document.getElementById('mDe').value.trim()||v.desc;
+toast("Vakansiya yangilandi.","ok");saveAll();
+});
+}
+
+function delVac(id){if(!confirm("Bu vakansiyani o'chirishni tasdiqlaysizmi?"))return;vacs=vacs.filter(v=>v.id!==id);renderAll();saveAll();toast("Vakansiya o'chirildi.","ok");}
+
+function editApp(id){
+var a=apps.find(x=>x.id===id);if(!a)return;
+var body='<div class="fg"><label>Ism-familiya</label><input class="fi" id="mAN" value="'+a.name+'"/></div><div class="fg"><label>Telefon</label><input class="fi" id="mAPh" value="'+(a.phone||'')+'"/></div><div class="fg"><label>Qobiliyatlar</label><textarea class="fi" id="mASk" rows="3">'+a.skills+'</textarea></div><div class="fg"><label>Vakansiya nomi</label><input class="fi" id="mAVt" value="'+a.vacTitle+'"/></div>';
+openModal('Arizani tahrirlash',body,function(){
+a.name=document.getElementById('mAN').value.trim()||a.name;a.phone=document.getElementById('mAPh').value.trim();
+a.skills=document.getElementById('mASk').value.trim()||a.skills;a.vacTitle=document.getElementById('mAVt').value.trim()||a.vacTitle;
+toast("Ariza yangilandi.","ok");saveAll();
+});
+}
+
+function delApp(id){if(!confirm("Bu arizani o'chirishni tasdiqlaysizmi?"))return;apps=apps.filter(a=>a.id!==id);renderAll();saveAll();toast("Ariza o'chirildi.","ok");}
+
+function editUser(un){
+var u=users.find(x=>x.username===un);if(!u)return;
+var tyO='<option value="jobseeker" '+(u.type==='jobseeker'?'selected':'')+'>Ish izlovchi</option><option value="employer" '+(u.type==='employer'?'selected':'')+'>Ish beruvchi</option>';
+var body='<div class="fg"><label>To\'liq ism</label><input class="fi" id="mUFn" value="'+u.fullName+'"/></div><div class="fg"><label>Login</label><input class="fi" value="'+u.username+'" disabled style="opacity:.5"/></div><div class="fg"><label>Telefon</label><input class="fi" id="mUPh" value="'+(u.phone||'')+'"/></div><div class="fg"><label>Hisob turi</label><select class="fi" id="mUTy">'+tyO+'</select></div><div class="fg"><label>Yangi parol (bo\'sh qoldirsa, o\'zgarmaydi)</label><input class="fi" id="mUPw" type="password" placeholder="Yangi parol"/></div>';
+openModal('Foydalanuvchini tahrirlash',body,function(){
+u.fullName=document.getElementById('mUFn').value.trim()||u.fullName;u.phone=document.getElementById('mUPh').value.trim();
+u.type=document.getElementById('mUTy').value;var np=document.getElementById('mUPw').value;if(np.length>=4)u.password=np;
+toast("Foydalanuvchi yangilandi.","ok");saveAll();
+});
+}
+
+function delUser(un){
+if(!confirm("Bu foydalanuvchini o'chirishni tasdiqlaysizmi?"))return;
+users=users.filter(u=>u.username!==un);apps=apps.filter(a=>a.user!==un);vacs=vacs.filter(v=>v.by!==un);
+renderAll();saveAll();toast("Foydalanuvchi o'chirildi.","ok");
+}
+
+function addMsg(f,t){chatMsgs.push({from:f,text:t});renderCh();}
+function renderCh(){
+['eCh','jCh'].forEach(function(id){var el=document.getElementById(id);if(!el)return;
+el.innerHTML=chatMsgs.map(function(m){var me=curUser&&m.from===curUser.type;var sy=m.from==='system';
+var lbl=m.from==='employer'?'Ish beruvchi':(m.from==='jobseeker'?'Ish izlovchi':'Tizim');
+return'<div class="cbl '+(sy?'s':(me?'u':'s'))+'"><span>'+(sy?'\u{1F916} ':'')+'<b>'+lbl+':</b> '+m.text+'</span></div>';}).join('');
+el.scrollTop=el.scrollHeight;});
+}
+function initChat(){if(!chatMsgs.length)addMsg('system','Salom! Elektron mehnat birjasi tizimiga xush kelibsiz. Savolingizni yozing.');}
+function eSend(){var i=document.getElementById('eChI'),v=i.value.trim();if(!v)return;addMsg('employer',v);i.value='';setTimeout(function(){addMsg('system',botR(v,'employer'));},500);}
+function jSend(){var i=document.getElementById('jChI'),v=i.value.trim();if(!v)return;addMsg('jobseeker',v);i.value='';setTimeout(function(){addMsg('system',botR(v,'jobseeker'));},500);}
+
+function botR(m,role){
+var q=m.toLowerCase();
+if(role==='employer'){
+if(q.includes('ariza')||q.includes('nomzod'))return'Kelgan arizalarni "kelgan arizalar" bo\'limida ko\'rishingiz mumkin.';
+if(q.includes('vakansiya')||q.includes('ish'))return'Yangi vakansiya joylashtirish uchun "vakansiya joylashtirish" bo\'limiga o\'ting.';
+if(q.includes('salom')||q.includes('assalom'))return'Salom! Sizga qanday yordam bera olaman?';
+return'Savolingizni oldik. Vakansiya, ariza yoki boshqa masalalar haqida yozing.';
+}
+if(q.includes('vakansiya')||q.includes('ish'))return'Barcha vakansiyalarni "ish qidirish" bo\'limida ko\'ring. Sohalar bo\'yicha filterlash ham mavjud.';
+if(q.includes('ariza')||q.includes('topshir'))return'"Ariza topshirish" bo\'limiga o\'ting va ma\'lumotlaringizni kiriting.';
+if(q.includes('maosh')||q.includes('oylik'))return'Har bir vakansiyada maosh ko\'rsatilgan.';
+if(q.includes('salom')||q.includes('assalom'))return'Salom! Sizga qanday yordam bera olaman?';
+if(q.includes('rahmat'))return'Arzimaydi! Yana savollaringiz bo\'lsa yozing.';
+return'Savolingizni oldik. Vakansiya qidirish, ariza topshirish yoki boshqa mavzularda yozing.';
+}
+
+init();
+</script>
+</body>
+</html>
